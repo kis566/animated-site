@@ -358,43 +358,10 @@ a:focus-visible {
 
 .lanyard {
   position: relative;
+  display: block;
   width: 210px;
   height: 184px;
-}
-
-.lanyard-left,
-.lanyard-right {
-  position: absolute;
-  top: -4px;
-  width: 40px;
-  height: 174px;
-  border: 1px solid rgba(233, 235, 222, 0.56);
-  border-top: 0;
-  background: linear-gradient(90deg, rgba(215, 255, 112, 0.1), rgba(215, 255, 112, 0.015));
-}
-
-.lanyard-left {
-  left: 37px;
-  transform: rotate(-17deg);
-  transform-origin: top center;
-}
-
-.lanyard-right {
-  right: 37px;
-  transform: rotate(17deg);
-  transform-origin: top center;
-}
-
-.lanyard-join {
-  position: absolute;
-  bottom: 8px;
-  left: 50%;
-  width: 52px;
-  height: 28px;
-  border: 1px solid rgba(233, 235, 222, 0.65);
-  border-radius: 8px 8px 3px 3px;
-  background: #171a14;
-  transform: translateX(-50%);
+  overflow: visible;
 }
 
 .id-card {
@@ -411,7 +378,15 @@ a:focus-visible {
     #e8e9df;
   box-shadow: 0 34px 90px rgba(0, 0, 0, 0.54), inset 0 0 0 5px rgba(19, 21, 17, 0.04);
   color: #151712;
+  cursor: grab;
+  touch-action: none;
   transform-style: preserve-3d;
+  user-select: none;
+  will-change: transform;
+}
+
+.id-card:active {
+  cursor: grabbing;
 }
 
 .badge-clip {

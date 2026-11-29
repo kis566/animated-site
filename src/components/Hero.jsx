@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import portrait from "../assets/kishan-verma.png";
 
@@ -34,42 +34,34 @@ const wordVariants = {
 export default function Hero() {
   const stageRef = useRef(null);
   const reduceMotion = useReducedMotion();
-  const pointerX = useMotionValue(0);
-  const pointerY = useMotionValue(0);
-  const rotateX = useSpring(useTransform(pointerY, [-0.5, 0.5], [9, -9]), {
+  const cardX = useMotionValue(0);
+  const cardY = useMotionValue(0);
+  const rotateX = useSpring(useTransform(cardY, [-100, 100], [8, -8]), {
     stiffness: 110,
     damping: 16,
   });
-  const rotateY = useSpring(useTransform(pointerX, [-0.5, 0.5], [-12, 12]), {
+  const rotateY = useSpring(useTransform(cardX, [-100, 100], [-12, 12]), {
     stiffness: 110,
     damping: 16,
   });
-  const rotateZ = useSpring(useTransform(pointerX, [-0.5, 0.5], [3, -3]), {
+  const rotateZ = useSpring(useTransform(cardX, [-100, 100], [13, -13]), {
     stiffness: 90,
     damping: 18,
   });
+  const leftStrapPath = useTransform([cardX, cardY], ([x, y]) => {
+    const endX = 105 + x;
+    const endY = 184 + y;
+    const middleY = endY * 0.62;
 
-  useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return undefined;
+    return `M 37 -4 C 42 ${middleY * 0.48} ${endX - 38} ${middleY} ${endX - 18} ${endY} L ${endX + 18} ${endY} C ${endX + 14} ${middleY} 72 ${middleY * 0.48} 78 -4 Z`;
+  });
+  const rightStrapPath = useTransform([cardX, cardY], ([x, y]) => {
+    const endX = 105 + x;
+    const endY = 184 + y;
+    const middleY = endY * 0.62;
 
-    const moveBadge = (event) => {
-      const bounds = stage.getBoundingClientRect();
-      pointerX.set((event.clientX - bounds.left) / bounds.width - 0.5);
-      pointerY.set((event.clientY - bounds.top) / bounds.height - 0.5);
-    };
-    const resetBadge = () => {
-      pointerX.set(0);
-      pointerY.set(0);
-    };
-
-    stage.addEventListener("pointermove", moveBadge);
-    stage.addEventListener("pointerleave", resetBadge);
-    return () => {
-      stage.removeEventListener("pointermove", moveBadge);
-      stage.removeEventListener("pointerleave", resetBadge);
-    };
-  }, [pointerX, pointerY]);
+    return `M 132 -4 C 137 ${middleY * 0.48} ${endX + 38} ${middleY} ${endX + 18} ${endY} L ${endX - 18} ${endY} C ${endX - 14} ${middleY} 138 ${middleY * 0.48} 173 -4 Z`;
+  });
 
   return (
     <section className="hero section-shell" id="home">
@@ -147,19 +139,43 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="lanyard">
-            <span className="lanyard-left" />
-            <span className="lanyard-right" />
-            <span className="lanyard-join" />
-          </div>
+          <svg className="lanyard" viewBox="0 0 210 184" aria-hidden="true">
+            <defs>
+              <linearGradient id="lanyard-sheen" x1="0" x2="1">
+                <stop offset="0" stopColor="rgba(215, 255, 112, 0.1)" />
+                <stop offset="1" stopColor="rgba(215, 255, 112, 0.015)" />
+              </linearGradient>
+            </defs>
+            <motion.path
+              d={leftStrapPath}
+              fill="url(#lanyard-sheen)"
+              stroke="rgba(233, 235, 222, 0.56)"
+              strokeWidth="0.8"
+            />
+            <motion.path
+              d={rightStrapPath}
+              fill="url(#lanyard-sheen)"
+              stroke="rgba(233, 235, 222, 0.56)"
+              strokeWidth="0.8"
+            />
+          </svg>
           <motion.article
             className="id-card"
+            drag
+            dragConstraints={stageRef}
+            dragElastic={0.12}
+            dragMomentum={false}
+            dragSnapToOrigin
+            whileDrag={{ scale: 1.035 }}
             style={{
+              x: cardX,
+              y: cardY,
               rotateX,
               rotateY,
               rotateZ,
               transformPerspective: 900,
             }}
+            aria-label="Grab and drag to pull the ID card"
           >
             <div className="badge-clip">
               <span />
@@ -183,7 +199,7 @@ export default function Hero() {
             </div>
           </motion.article>
         </motion.div>
-        <div className="badge-hint"><span>↖</span> MOVE TO INTERACT</div>
+        <div className="badge-hint"><span>↖</span> GRAB &amp; PULL TO MOVE</div>
         <div className="visual-coordinate">IDEA&nbsp; → &nbsp;INTERFACE&nbsp; → &nbsp;IMPACT</div>
       </div>
 
