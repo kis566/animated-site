@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0b0c0b"/>
+  <text x="9" y="43" fill="#f3f1ec" font-family="Arial, sans-serif" font-size="29" font-weight="700" letter-spacing="-3">
+    K<tspan fill="#c4d2a6">V</tspan><tspan fill="#c4d2a6">.</tspan>
+  </text>
+</svg>
