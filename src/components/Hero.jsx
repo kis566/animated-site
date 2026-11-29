@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { animate, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import portrait from "../assets/kishan-verma.png";
+import { scrollRevealProps } from "./scrollMotion";
 
 const titleVariants = {
   hidden: {},
@@ -121,9 +122,7 @@ export default function Hero() {
       <div className="hero-copy">
         <motion.p
           className="eyebrow"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55 }}
+          {...scrollRevealProps()}
         >
           <span className="status-dot" />
           KISHAN VERMA <span className="eyebrow-divider">/</span> APP &amp; WEB DEVELOPER
@@ -133,7 +132,8 @@ export default function Hero() {
           aria-label="I build digital experiences."
           variants={titleVariants}
           initial={reduceMotion ? false : "hidden"}
-          animate="visible"
+          whileInView={reduceMotion ? undefined : "visible"}
+          viewport={{ once: false, amount: 0.2 }}
         >
           <motion.span className="title-line" variants={lineVariants} aria-hidden="true">
             <CascadeWord text="I" /> <CascadeWord text="build" />
@@ -147,26 +147,20 @@ export default function Hero() {
         </motion.h1>
         <motion.p
           className="hero-description"
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.2 }}
+          {...scrollRevealProps(0.08)}
         >
           I build polished, responsive apps and websites with clear interfaces, reliable functionality, and careful attention to detail.
         </motion.p>
         <motion.div
           className="hero-code-line"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.42 }}
+          {...scrollRevealProps(0.12)}
         >
           <span className="code-prompt">PORTFOLIO STACK</span>
           <code>React · Vite · Framer Motion</code>
         </motion.div>
         <motion.div
           className="hero-actions"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
+          {...scrollRevealProps(0.16)}
         >
           <a className="button button-primary" href="#work">
             View selected work <span aria-hidden="true">↗</span>
@@ -175,10 +169,10 @@ export default function Hero() {
             About me <span aria-hidden="true">↓</span>
           </a>
         </motion.div>
-        <div className="hero-index">
-          <span>03 LIVE CLIENT PROJECTS</span>
-          <span>APP &amp; WEB DEVELOPMENT</span>
-        </div>
+        <motion.div className="hero-index" {...scrollRevealProps(0.2)}>
+          <motion.span {...scrollRevealProps()}>03 LIVE CLIENT PROJECTS</motion.span>
+          <motion.span {...scrollRevealProps(0.08)}>APP &amp; WEB DEVELOPMENT</motion.span>
+        </motion.div>
       </div>
 
       <div className="hero-visual" ref={stageRef} aria-label="Interactive ID card portrait">
@@ -221,7 +215,7 @@ export default function Hero() {
             className="id-card"
             drag
             dragConstraints={stageRef}
-            dragElastic={0.12}
+            dragElastic={0.25}
             dragMomentum={false}
             dragSnapToOrigin
             onDragStart={handleDragStart}
@@ -236,32 +230,32 @@ export default function Hero() {
             <div className="badge-clip">
               <span />
             </div>
-            <div className="id-card-topline">
+            <motion.div className="id-card-topline" {...scrollRevealProps()}>
               <span className="id-brand"><i /> K.V / DIGITAL</span>
               <span className="id-edition">PORTFOLIO · 2026</span>
-            </div>
+            </motion.div>
             <div className="portrait-frame">
               <img src={portrait} alt="Kishan Verma" />
-              <span className="portrait-label">01 / CREATOR</span>
+              <motion.span className="portrait-label" {...scrollRevealProps(0.04)}>01 / CREATOR</motion.span>
             </div>
             <div className="id-card-info">
-              <p className="id-caption">HELLO, I’M</p>
-              <h2>Kishan<br />Verma<span>.</span></h2>
-              <p className="id-role">APP &amp; WEB DEVELOPER</p>
+              <motion.p className="id-caption" {...scrollRevealProps()}>HELLO, I’M</motion.p>
+              <motion.h2 {...scrollRevealProps(0.04)}>Kishan<br />Verma<span>.</span></motion.h2>
+              <motion.p className="id-role" {...scrollRevealProps(0.08)}>APP &amp; WEB DEVELOPER</motion.p>
             </div>
-            <div className="id-card-bottom">
+            <motion.div className="id-card-bottom" {...scrollRevealProps(0.08)}>
               <span>DESIGN MINDS.<br />BUILD WITH PURPOSE.</span>
               <div className="id-mark" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
-            </div>
+            </motion.div>
           </motion.article>
         </motion.div>
-        <div className="visual-coordinate">IDEA&nbsp; → &nbsp;INTERFACE&nbsp; → &nbsp;IMPACT</div>
+        <motion.div className="visual-coordinate" {...scrollRevealProps(0.12)}>IDEA&nbsp; → &nbsp;INTERFACE&nbsp; → &nbsp;IMPACT</motion.div>
       </div>
 
-      <a className="scroll-cue" href="#work">
+      <motion.a className="scroll-cue" href="#work" {...scrollRevealProps(0.12)}>
         <span className="scroll-cue-line" />
         SCROLL TO EXPLORE
-      </a>
+      </motion.a>
     </section>
   );
 }

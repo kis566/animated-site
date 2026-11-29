@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { scrollRevealProps } from "./scrollMotion";
 
 const projects = [
   {
@@ -121,10 +122,10 @@ export default function Cards() {
     <section className="work-section section-shell" id="work">
       <div className="section-heading">
         <div>
-          <p className="eyebrow"><span className="section-number">01</span> SELECTED CLIENT WORK</p>
-          <h2>Built for real<br /><span>people.</span></h2>
+          <motion.p className="eyebrow" {...scrollRevealProps()}><span className="section-number">01</span> SELECTED CLIENT WORK</motion.p>
+          <motion.h2 {...scrollRevealProps(0.08)}>Built for real<br /><span>people.</span></motion.h2>
         </div>
-        <p className="section-intro">A few live websites I’ve built for clients—from a bespoke fashion atelier to a web agency and a coding-learning platform.</p>
+        <motion.p className="section-intro" {...scrollRevealProps(0.12)}>A few live websites I’ve built for clients—from a bespoke fashion atelier to a web agency and a coding-learning platform.</motion.p>
       </div>
       <div className="project-grid">
         {projects.map((project, index) => (
@@ -133,7 +134,7 @@ export default function Cards() {
             key={project.number}
             initial={{ opacity: 0, y: 48, filter: "blur(8px)" }}
             whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, margin: "-80px" }}
+            viewport={{ once: false, margin: "-80px" }}
             transition={{ duration: 0.8, delay: index * 0.12, ease: [0.16, 1, 0.3, 1] }}
             whileHover={{ y: -6 }}
           >
@@ -145,17 +146,17 @@ export default function Cards() {
               aria-label={`Open ${project.title} live website in a new tab`}
             >
               <ProjectPreview type={project.visual} />
-              <span className="preview-index">{project.number} / LIVE PROJECT</span>
-              <span className="preview-open">VISIT LIVE SITE ↗</span>
+              <motion.span className="preview-index" {...scrollRevealProps()}>{project.number} / LIVE PROJECT</motion.span>
+              <motion.span className="preview-open" {...scrollRevealProps(0.06)}>VISIT LIVE SITE ↗</motion.span>
             </a>
             <div className="project-details">
-              <div className="project-meta"><span>{project.category}</span><span aria-hidden="true">↗</span></div>
-              <h3>{project.title}</h3>
-              <p>{project.description}</p>
-              <div className="project-stack">{project.highlights.map((item) => <span key={item}>{item}</span>)}</div>
-              <a className="project-link" href={project.url} target="_blank" rel="noopener noreferrer">
+              <div className="project-meta"><motion.span {...scrollRevealProps()}>{project.category}</motion.span><span aria-hidden="true">↗</span></div>
+              <motion.h3 {...scrollRevealProps(0.06)}>{project.title}</motion.h3>
+              <motion.p {...scrollRevealProps(0.1)}>{project.description}</motion.p>
+              <div className="project-stack">{project.highlights.map((item, itemIndex) => <motion.span {...scrollRevealProps(itemIndex * 0.05)} key={item}>{item}</motion.span>)}</div>
+              <motion.a className="project-link" href={project.url} target="_blank" rel="noopener noreferrer" {...scrollRevealProps(0.12)}>
                 EXPLORE LIVE WEBSITE <span aria-hidden="true">↗</span>
-              </a>
+              </motion.a>
             </div>
           </motion.article>
         ))}

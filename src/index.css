@@ -398,6 +398,9 @@ a:focus-visible {
   touch-action: none;
   transform-style: preserve-3d;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
   will-change: transform;
 }
 
@@ -682,6 +685,11 @@ a:focus-visible {
 
 .section-heading h2 span {
   color: #7f8278;
+}
+
+.process-section-heading h2 .process-parallax-line {
+  display: block;
+  will-change: transform;
 }
 
 .section-intro {
@@ -2089,6 +2097,32 @@ a:focus-visible {
   color: var(--acid);
 }
 
+.site-footer h2 .footer-highlight {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.site-footer h2 .footer-highlight > span:first-child {
+  position: relative;
+  z-index: 1;
+  color: var(--page);
+}
+
+.footer-highlight-bar {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 50%;
+  height: 1.06em;
+  margin-top: -0.41em;
+  width: 100%;
+  background: var(--acid);
+  opacity: 1;
+  transform-origin: left center;
+  pointer-events: none;
+}
+
 .footer-top-link {
   display: inline-flex;
   align-items: center;
@@ -2282,7 +2316,7 @@ a:focus-visible {
   .hero-visual {
     min-height: 580px;
     margin-top: -6px;
-    transform: scale(0.9);
+    transform: none;
     transform-origin: top center;
   }
 
