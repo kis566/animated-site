@@ -118,6 +118,16 @@ function ProjectPreview({ type }) {
 }
 
 export default function Cards() {
+  const handleProjectPointerMove = (event) => {
+    const card = event.currentTarget;
+    const bounds = card.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+
+    card.style.setProperty("--pointer-x", `${x}px`);
+    card.style.setProperty("--pointer-y", `${y}px`);
+  };
+
   return (
     <section className="work-section section-shell" id="work">
       <div className="section-heading">
@@ -132,12 +142,18 @@ export default function Cards() {
           <motion.article
             className={`project-card${project.featured ? " project-card-featured" : ""}`}
             key={project.number}
+            onPointerMove={handleProjectPointerMove}
+            onPointerLeave={(event) => {
+              event.currentTarget.style.setProperty("--pointer-x", "50%");
+              event.currentTarget.style.setProperty("--pointer-y", "50%");
+            }}
             initial={{ opacity: 0, y: 48, filter: "blur(8px)" }}
             whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             viewport={{ once: false, margin: "-80px" }}
             transition={{ duration: 0.8, delay: index * 0.12, ease: [0.16, 1, 0.3, 1] }}
             whileHover={{ y: -6 }}
           >
+            <span className="project-ghost-number" aria-hidden="true">{project.number}</span>
             <a
               className={`project-preview project-preview-${project.visual}`}
               href={project.url}
@@ -150,7 +166,10 @@ export default function Cards() {
               <motion.span className="preview-open" {...scrollRevealProps(0.06)}>VISIT LIVE SITE ↗</motion.span>
             </a>
             <div className="project-details">
-              <div className="project-meta"><motion.span {...scrollRevealProps()}>{project.category}</motion.span><span aria-hidden="true">↗</span></div>
+              <div className="project-meta">
+                <motion.span {...scrollRevealProps()}>{project.category}</motion.span>
+                <span className="project-live"><i /> LIVE</span>
+              </div>
               <motion.h3 {...scrollRevealProps(0.06)}>{project.title}</motion.h3>
               <motion.p {...scrollRevealProps(0.1)}>{project.description}</motion.p>
               <div className="project-stack">{project.highlights.map((item, itemIndex) => <motion.span {...scrollRevealProps(itemIndex * 0.05)} key={item}>{item}</motion.span>)}</div>

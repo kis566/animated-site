@@ -60,9 +60,19 @@ export default function Hero() {
   const reduceMotion = useReducedMotion();
   const cardX = useMotionValue(0);
   const cardY = useMotionValue(0);
+  const visualX = useMotionValue(0);
+  const visualY = useMotionValue(0);
   const rotateZ = useSpring(useTransform(cardX, [-100, 100], [8, -8]), {
     stiffness: 90,
     damping: 18,
+  });
+  const rotateX = useSpring(useTransform(visualY, [-1, 1], [7, -7]), {
+    stiffness: 110,
+    damping: 20,
+  });
+  const rotateY = useSpring(useTransform(visualX, [-1, 1], [-8, 8]), {
+    stiffness: 110,
+    damping: 20,
   });
   const leftStrapPath = useTransform([cardX, cardY], ([x, y]) => {
     const endX = 105 + x;
@@ -115,6 +125,19 @@ export default function Hero() {
     hasInteracted.current = true;
     autoPullAnimations.current.forEach((animation) => animation.stop());
     autoPullAnimations.current = [];
+  };
+
+  const handlePointerMove = (event) => {
+    if (reduceMotion || event.pointerType === "touch") return;
+
+    const bounds = event.currentTarget.getBoundingClientRect();
+    visualX.set(((event.clientX - bounds.left) / bounds.width - 0.5) * 2);
+    visualY.set(((event.clientY - bounds.top) / bounds.height - 0.5) * 2);
+  };
+
+  const handlePointerLeave = () => {
+    visualX.set(0);
+    visualY.set(0);
   };
 
   return (
@@ -175,10 +198,26 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      <div className="hero-visual" ref={stageRef} aria-label="Interactive ID card portrait">
+      <div
+        className="hero-visual"
+        ref={stageRef}
+        aria-label="Interactive ID card portrait"
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+      >
         <div className="visual-orbit orbit-one" />
         <div className="visual-orbit orbit-two" />
         <div className="visual-glow" />
+        <motion.div className="visual-signal visual-signal-top" {...scrollRevealProps(0.08)}>
+          <span className="signal-pulse" />
+          AVAILABLE FOR WORK
+        </motion.div>
+        <motion.div className="floating-pill floating-pill-react" {...scrollRevealProps(0.12)}>
+          <span>REACT</span>
+        </motion.div>
+        <motion.div className="floating-pill floating-pill-ui" {...scrollRevealProps(0.16)}>
+          <span>UI / UX</span>
+        </motion.div>
         <motion.div
           className="hanging-badge"
           initial={{ opacity: 0, y: -34 }}
@@ -224,6 +263,8 @@ export default function Hero() {
               x: cardX,
               y: cardY,
               rotateZ,
+              rotateX,
+              rotateY,
             }}
             aria-label="Grab and drag to pull the ID card"
           >
