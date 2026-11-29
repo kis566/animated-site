@@ -29,6 +29,11 @@ npm run build
 
 The production build is generated in `dist/`.
 
+## Deploy to GitHub Pages
+
+The GitHub Actions workflow builds and deploys `dist/` whenever changes are pushed to `main`.
+In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
+
 ## Selected work
 
 - [M.Com Designer Wali](https://kis566.github.io/M.Com_Designer_Wali/)
