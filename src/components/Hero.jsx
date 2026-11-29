@@ -181,7 +181,7 @@ export default function Hero() {
               <span />
             </div>
             <div className="id-card-topline">
-              <span className="id-brand"><i /> K.V / DIGITAL</span>
+              <span className="id-brand"><i /> CodeShalaByKMFL</span>
               <span className="id-edition">PORTFOLIO · 2026</span>
             </div>
             <div className="portrait-frame">
@@ -199,7 +199,6 @@ export default function Hero() {
             </div>
           </motion.article>
         </motion.div>
-        <div className="badge-hint"><span>↖</span> GRAB &amp; PULL TO MOVE</div>
         <div className="visual-coordinate">IDEA&nbsp; → &nbsp;INTERFACE&nbsp; → &nbsp;IMPACT</div>
       </div>
 
