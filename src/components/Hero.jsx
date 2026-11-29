@@ -1,5 +1,5 @@
-import { useRef } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { animate, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import portrait from "../assets/kishan-verma.png";
 
 const titleVariants = {
@@ -16,35 +16,50 @@ const lineVariants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.055,
+      staggerChildren: 0.12,
     },
   },
 };
 
 const wordVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.035,
+    },
+  },
+};
+
+const letterVariants = {
   hidden: { opacity: 0, y: "110%", rotateX: -45 },
   visible: {
     opacity: 1,
     y: "0%",
     rotateX: 0,
-    transition: { duration: 0.78, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.58, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
+function CascadeWord({ text }) {
+  return (
+    <motion.span className="title-word" variants={wordVariants}>
+      {Array.from(text).map((letter, index) => (
+        <motion.span className="title-letter" variants={letterVariants} key={`${letter}-${index}`}>
+          {letter}
+        </motion.span>
+      ))}
+    </motion.span>
+  );
+}
+
 export default function Hero() {
   const stageRef = useRef(null);
+  const hasInteracted = useRef(false);
+  const autoPullAnimations = useRef([]);
   const reduceMotion = useReducedMotion();
   const cardX = useMotionValue(0);
   const cardY = useMotionValue(0);
-  const rotateX = useSpring(useTransform(cardY, [-100, 100], [8, -8]), {
-    stiffness: 110,
-    damping: 16,
-  });
-  const rotateY = useSpring(useTransform(cardX, [-100, 100], [-12, 12]), {
-    stiffness: 110,
-    damping: 16,
-  });
-  const rotateZ = useSpring(useTransform(cardX, [-100, 100], [13, -13]), {
+  const rotateZ = useSpring(useTransform(cardX, [-100, 100], [8, -8]), {
     stiffness: 90,
     damping: 18,
   });
@@ -62,6 +77,44 @@ export default function Hero() {
 
     return `M 132 -4 C 137 ${middleY * 0.48} ${endX + 38} ${middleY} ${endX + 18} ${endY} L ${endX - 18} ${endY} C ${endX - 14} ${middleY} 138 ${middleY * 0.48} 173 -4 Z`;
   });
+  const leftStrapTextPath = useTransform([cardX, cardY], ([x, y]) => {
+    const endY = 184 + y;
+
+    return `M 57 -4 C 66 ${endY * 0.3} ${89 + x * 0.55} ${endY * 0.7} ${96 + x * 0.7} ${endY}`;
+  });
+
+  useEffect(() => {
+    if (reduceMotion) return undefined;
+
+    const timeoutId = window.setTimeout(() => {
+      if (hasInteracted.current) return;
+
+      autoPullAnimations.current = [
+        animate(cardX, [0, 18, -7, 0], {
+          duration: 1.6,
+          ease: "easeInOut",
+          times: [0, 0.34, 0.7, 1],
+        }),
+        animate(cardY, [0, 42, 12, 0], {
+          duration: 1.6,
+          ease: "easeInOut",
+          times: [0, 0.34, 0.7, 1],
+        }),
+      ];
+    }, 1300);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+      autoPullAnimations.current.forEach((animation) => animation.stop());
+      autoPullAnimations.current = [];
+    };
+  }, [cardX, cardY, reduceMotion]);
+
+  const handleDragStart = () => {
+    hasInteracted.current = true;
+    autoPullAnimations.current.forEach((animation) => animation.stop());
+    autoPullAnimations.current = [];
+  };
 
   return (
     <section className="hero section-shell" id="home">
@@ -83,14 +136,13 @@ export default function Hero() {
           animate="visible"
         >
           <motion.span className="title-line" variants={lineVariants} aria-hidden="true">
-            <motion.span className="title-word" variants={wordVariants}>I</motion.span>{" "}
-            <motion.span className="title-word" variants={wordVariants}>build</motion.span>
+            <CascadeWord text="I" /> <CascadeWord text="build" />
           </motion.span>
           <motion.span className="title-line hero-title-accent" variants={lineVariants} aria-hidden="true">
-            <motion.span className="title-word" variants={wordVariants}>digital</motion.span>
+            <CascadeWord text="digital" />
           </motion.span>
           <motion.span className="title-line" variants={lineVariants} aria-hidden="true">
-            <motion.span className="title-word" variants={wordVariants}>experiences.</motion.span>
+            <CascadeWord text="experiences." />
           </motion.span>
         </motion.h1>
         <motion.p
@@ -158,6 +210,12 @@ export default function Hero() {
               stroke="rgba(233, 235, 222, 0.56)"
               strokeWidth="0.8"
             />
+            <motion.path id="lanyard-text-guide" d={leftStrapTextPath} fill="none" />
+            <text className="lanyard-text" aria-hidden="true">
+              <textPath href="#lanyard-text-guide" startOffset="9%" textLength="112" lengthAdjust="spacingAndGlyphs">
+                CodeShalaByKMFL
+              </textPath>
+            </text>
           </svg>
           <motion.article
             className="id-card"
@@ -166,14 +224,12 @@ export default function Hero() {
             dragElastic={0.12}
             dragMomentum={false}
             dragSnapToOrigin
+            onDragStart={handleDragStart}
             whileDrag={{ scale: 1.035 }}
             style={{
               x: cardX,
               y: cardY,
-              rotateX,
-              rotateY,
               rotateZ,
-              transformPerspective: 900,
             }}
             aria-label="Grab and drag to pull the ID card"
           >
@@ -181,7 +237,7 @@ export default function Hero() {
               <span />
             </div>
             <div className="id-card-topline">
-              <span className="id-brand"><i /> CodeShalaByKMFL</span>
+              <span className="id-brand"><i /> K.V / DIGITAL</span>
               <span className="id-edition">PORTFOLIO · 2026</span>
             </div>
             <div className="portrait-frame">
