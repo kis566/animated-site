@@ -4,11 +4,13 @@ import Hero from "./components/Hero";
 import Cards from "./components/Cards";
 import BuildProcess from "./components/BuildProcess";
 import ScrollReveal from "./components/ScrollReveal";
+import NetworkBackground from "./components/NetworkBackground";
 
 export default function App() {
   return (
     <SmoothScroll>
       <div className="portfolio">
+        <NetworkBackground />
         <Navbar />
         <Hero />
         <Cards />

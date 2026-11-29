@@ -80,6 +80,23 @@ a:focus-visible {
   pointer-events: none;
 }
 
+.network-background {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 68% 21%, rgba(196, 210, 166, 0.11), transparent 34rem),
+    radial-gradient(circle, rgba(196, 210, 166, 0.22) 1px, transparent 1.8px) 0 0 / 82px 82px,
+    repeating-linear-gradient(30deg, transparent 0 66px, rgba(196, 210, 166, 0.045) 67px, transparent 68px),
+    repeating-linear-gradient(150deg, transparent 0 66px, rgba(196, 210, 166, 0.04) 67px, transparent 68px);
+  mask-image: radial-gradient(ellipse at 66% 26%, #000 8%, rgba(0, 0, 0, 0.76) 44%, transparent 100%);
+  opacity: 0.82;
+  pointer-events: none;
+  animation: network-breathe 9s ease-in-out infinite alternate;
+}
+
 .section-shell {
   width: min(1320px, calc(100% - 112px));
   margin-inline: auto;
@@ -2134,6 +2151,17 @@ a:focus-visible {
   }
 }
 
+@keyframes network-breathe {
+  from {
+    opacity: 0.55;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0.9;
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
 @media (max-width: 900px) {
   .section-shell {
     width: min(100% - 56px, 720px);
@@ -2216,6 +2244,11 @@ a:focus-visible {
 }
 
 @media (max-width: 640px) {
+  .network-background {
+    opacity: 0.55;
+    mask-image: radial-gradient(ellipse at 62% 22%, #000 5%, transparent 88%);
+  }
+
   .section-shell {
     width: calc(100% - 40px);
   }
